@@ -1,0 +1,26 @@
+# .NET 构建产物
+bin/
+obj/
+publish/
+package-stage/
+stage48/
+stage-setup/
+
+# 分发包（构建产物，不入库）
+*.zip
+
+# 打包暂存目录（构建产物）
+FileLockPro-Setup/
+
+# 用户解压的安装目录
+新建文件夹/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# 临时文件
+*.tmp
+copy-result.txt
+copy-elevated.ps1

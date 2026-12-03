@@ -1,0 +1,56 @@
+<Page x:Class="FileLockPro.UI.Views.Pages.HidePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="Transparent">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="隐藏文件/文件夹" FontSize="16" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextColor}" Margin="0,0,0,8"/>
+                    <TextBlock Text="隐藏后，文件/文件夹在资源管理器和搜索中不可见。"
+                               Foreground="{StaticResource TextLightColor}" FontSize="11"
+                               TextWrapping="Wrap" Margin="0,0,0,12"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="PathBox" Grid.Column="0" Height="32"
+                                 VerticalContentAlignment="Center" Padding="6,0" Margin="0,0,6,0"/>
+                        <Button Grid.Column="1" Content="浏览..." Style="{StaticResource OutlineButton}"
+                                Click="Browse_Click" Margin="0,0,6,0" Padding="12,4"/>
+                        <Button Grid.Column="2" Content="隐藏" Style="{StaticResource PrimaryButton}"
+                                Click="Hide_Click" Padding="12,4"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="已隐藏项目" FontSize="14"
+                               FontWeight="SemiBold" Foreground="{StaticResource TextColor}"
+                               Margin="0,0,0,8"/>
+                    <DataGrid x:Name="HideGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                              CanUserAddRows="False" HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal" BorderThickness="0" RowHeight="32">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="名称" Width="200" Binding="{Binding Name}"/>
+                            <DataGridTextColumn Header="路径" Width="*" Binding="{Binding Path}"/>
+                            <DataGridTemplateColumn Header="操作" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="取消隐藏" Style="{StaticResource OutlineButton}"
+                                                Padding="8,4" Click="Unhide_Click" Tag="{Binding Path}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
